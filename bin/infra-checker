@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+const currentPath = __dirname;
+const libPath = path.join(currentPath, 'src', 'infra-checker.js');
+
+try {
+  execSync(`node "${libPath}" ${process.argv.slice(2).join(' ')}`, {
+    stdio: 'inherit'
+  });
+} catch (error) {
+  process.exit(1);
+}
